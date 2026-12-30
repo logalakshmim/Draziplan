@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "DarziPlan - Smart Tailoring Shop API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin Owner\",\n  \"email\": \"admin@darziplan.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"password123\",\n  \"role\": \"admin\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@darziplan.com\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        { "name": "List Customers", "request": { "method": "GET", "url": "{{baseUrl}}/customers" } },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arun Kumar\",\n  \"phone\": \"9840011223\",\n  \"email\": \"arun@example.com\",\n  \"address\": \"Chennai\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders & Smart Scheduling",
+      "item": [
+        { "name": "List Orders", "request": { "method": "GET", "url": "{{baseUrl}}/orders" } },
+        {
+          "name": "Preview Smart Schedule",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/scheduling/preview",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dressType\": \"Blouse\",\n  \"quantity\": 1,\n  \"priority\": \"Normal\"\n}"
+            }
+          }
+        },
+        { "name": "Scheduling Overview", "request": { "method": "GET", "url": "{{baseUrl}}/scheduling/overview" } },
+        { "name": "Recalculate All Schedules", "request": { "method": "POST", "url": "{{baseUrl}}/scheduling/recalculate" } }
+      ]
+    },
+    {
+      "name": "Settings & Dashboard",
+      "item": [
+        { "name": "Get Shop Settings", "request": { "method": "GET", "url": "{{baseUrl}}/settings" } },
+        { "name": "Admin Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/admin" } },
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } }
+      ]
+    }
+  ]
+}
